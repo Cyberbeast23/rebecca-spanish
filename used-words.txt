@@ -28,3 +28,13 @@ la hija — daughter
 el abuelo — grandfather
 la abuela — grandmother
 los padres — parents
+el agua — water
+el pan — bread
+la fruta — fruit
+la carne — meat
+el pollo — chicken
+el pescado — fish (to eat)
+la leche — milk
+el queso — cheese
+tengo hambre — I'm hungry
+me gusta — I like (it)
