@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Spanish Week 5 (Nov. 21): At the Café — Ordering Politely</title>
+<style>
+  body{font-family:"Segoe UI",Verdana,Arial,sans-serif;font-size:20px;line-height:1.6;margin:0;background:linear-gradient(160deg,#fff8ef,#fdeee6 55%,#eef6f1);color:#2b2522}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 18px 80px}
+  a.home{font-size:.9em;color:#c2410c}
+  h1{color:#c2410c;font-size:2em;margin:10px 0}
+  h2{color:#ea580c;margin-top:36px;border-bottom:3px solid #fdba74;padding-bottom:4px}
+  .box{background:#fff;border-radius:16px;padding:18px 22px;margin:16px 0;box-shadow:0 3px 10px rgba(0,0,0,.07)}
+  .tipbox{background:#fff7d6;border-left:8px solid #f59e0b}
+  .culture{background:#ecfdf5;border-left:8px solid #15803d}
+  .word{font-size:2em;font-weight:bold;color:#c2410c;line-height:1.2}
+  .say{font-family:Consolas,"Courier New",monospace;background:#ffedd5;padding:2px 8px;border-radius:8px;font-size:.95em}
+  .card{border-left:8px solid #ea580c;padding-left:14px}
+  .ex{margin-top:8px;background:#fff7ed;border-radius:10px;padding:8px 12px;font-size:.95em}
+  .dl{border-left:8px solid #0d9488}
+  .dl.r{border-left-color:#c2410c}
+  .who{font-weight:bold;color:#0d9488}
+  .dl.r .who{color:#c2410c}
+  .q{border-left:8px solid #cbd5e1}
+  .q.right{border-left-color:#16a34a;background:#f0fdf4}
+  .q.wrong{border-left-color:#dc2626;background:#fef2f2}
+  .opt{display:block;width:100%;text-align:left;font-size:.95em;background:#fafafa;border:2px solid #e5e7eb;border-radius:10px;padding:8px 14px;margin:8px 0;cursor:pointer;font-family:inherit}
+  .opt:hover{border-color:#fdba74;background:#fff}
+  .opt.sel-right{background:#bbf7d0;border-color:#16a34a}
+  .opt.sel-wrong{background:#fecaca;border-color:#dc2626}
+  .fb{margin-top:6px;font-weight:bold}
+  .fb.good{color:#15803d} .fb.bad{color:#b91c1c}
+  .explain{font-weight:normal;color:#c2410c}
+  .vrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px dashed #eee}
+  .vrow .w{font-weight:bold;min-width:170px;font-size:1.2em}
+  .vrow.right{background:#f0fdf4} .vrow.wrong{background:#fef2f2}
+  select{font-size:.95em;padding:6px 8px;border-radius:8px;border:2px solid #fdba74;max-width:100%;font-family:inherit}
+  .mark{font-size:1.2em;min-width:30px}
+  button.main{font-size:1em;padding:10px 20px;border:none;border-radius:10px;cursor:pointer;font-weight:bold;background:#ea580c;color:#fff;margin-top:10px}
+  button.main:hover{background:#c2410c}
+  input[type=text]{font-size:1.05em;padding:8px 12px;border:2px solid #fdba74;border-radius:10px;width:min(100%,260px);font-family:inherit}
+  button.check{font-size:.95em;padding:8px 16px;border:none;border-radius:10px;cursor:pointer;font-weight:bold;background:#ea580c;color:#fff}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  #scoreBox{position:sticky;bottom:0;background:#c2410c;color:#fff;border-radius:16px 16px 0 0;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:30px}
+  #scoreBox button{font-size:.95em;padding:8px 16px;border:none;border-radius:10px;cursor:pointer;font-weight:bold;background:#fde047;color:#3f2a14}
+  #final{display:none;text-align:center;border:4px solid #16a34a;font-size:1.1em}
+  .note{font-size:.85em;color:#c2410c}
+  table.gt{border-collapse:collapse;width:100%;margin:8px 0}
+  table.gt td,table.gt th{border:1px solid #fed7aa;padding:6px 10px;text-align:left}
+  table.gt th{background:#ffedd5}
+
+  .audio-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0 4px}
+  button.speak,button.record,button.play-mine,button.play-model,button.audio-ctrl{
+    font-size:1.05em;padding:14px 18px;min-height:52px;min-width:52px;
+    border:none;border-radius:14px;cursor:pointer;font-weight:bold;font-family:inherit;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  button.speak,button.play-model,button.audio-ctrl.hear{background:#ea580c;color:#fff}
+  button.speak:hover,button.play-model:hover,button.audio-ctrl.hear:hover{background:#c2410c}
+  button.record{background:#dc2626;color:#fff}
+  button.record:hover{background:#b91c1c}
+  button.record.recording{background:#fde047;color:#3f2a14;animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  button.play-mine{background:#0d9488;color:#fff}
+  button.play-mine:hover{background:#0f766e}
+  button.play-mine:disabled{opacity:.45;cursor:not-allowed}
+  button.audio-ctrl.stop{background:#57534e;color:#fff}
+  .practice{margin-top:14px;padding-top:12px;border-top:2px dashed #fdba74}
+  .practice-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .rec-status{margin-top:8px;font-weight:bold;color:#ea580c;font-size:.95em}
+  .rec-status.rec-on{color:#b91c1c}
+  .mic-msg{margin-top:8px;background:#fff7ed;border-left:6px solid #ea580c;border-radius:10px;padding:10px 14px;font-size:.95em;color:#c2410c}
+  button.ex-hear{font-size:.85em;padding:8px 12px;min-height:44px;min-width:44px;margin-left:6px;vertical-align:middle}
+  @media (max-width:520px){body{font-size:18px}h1{font-size:1.6em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../../index.html">&larr; Back to all lessons</a>
+<h1>☕ Spanish Week 5: At the Café — Ordering Politely (en el café)</h1>
+<p>¡Hola otra vez, Rebecca! You can greet people, count to ten, talk about your family, and name everyday foods. This week you'll put it all together <strong>en el café</strong> — at the café. You'll learn how to ask for a table, order coffee or tea politely, ask how much something costs, get it to go, and ask for the bill. The conversation in Part 2 is you ordering a coffee from a waiter. The audio is Latin American Spanish, spoken a little slowly.</p>
+
+<div class="box tipbox">
+  <strong>Sounds to listen for this week:</strong>
+  <ul>
+    <li><strong>Accent marks show the stress:</strong> <em>café</em> = <span class="say">kah-FEH</span>, <em>menú</em> = <span class="say">meh-NOO</span>. Lean on the syllable with the mark.</li>
+    <li><strong>qu sounds like "k":</strong> <em>quiero</em> and <em>quisiera</em> start with a "k" sound — the u is silent (just like <em>queso</em> last week).</li>
+    <li><strong>ue sounds like "weh":</strong> <em>cuenta</em> = <span class="say">KWEHN-tah</span>, <em>cuesta</em> = <span class="say">KWEHS-tah</span>.</li>
+    <li><strong>ll sounds like "y":</strong> <em>llevar</em> = <span class="say">yeh-VAR</span>, like <em>pollo</em>.</li>
+    <li><strong>Tapped r:</strong> in <em>camarero</em> and <em>quiero</em>, the r is one quick tap of the tongue.</li>
+  </ul>
+</div>
+
+<h2>Part 1: Learn This Week's Words</h2>
+<div class="box tipbox"><strong>Listen &amp; practise:</strong> Tap <em>Hear model</em> to hear the word. Then tap <em>Record</em>, say it, and compare with <em>Play my try</em> and <em>Play model</em>. <em>Hear example</em> plays the whole example sentence. Your recordings stay on your device and are never uploaded.</div>
+<div class="audio-bar">
+  <button type="button" class="audio-ctrl hear" id="playAll">🔊 Play all words</button>
+  <button type="button" class="audio-ctrl stop" id="stopAudio">⏹️ Stop</button>
+  <span class="note">Plays every word with the English first.</span>
+</div>
+<div id="cards"></div>
+
+<h2>Part 2: A Short Conversation</h2>
+<p>Rebecca orders a coffee from the waiter (el camarero) at a café. Tap each line to hear it, then record yourself saying Rebecca's lines.</p>
+<div id="dialogue"></div>
+
+<h2>Grammar Tip: Polite ordering — quiero vs. quisiera</h2>
+<div class="box tipbox">
+  <p>Both words come from the verb <em>querer</em> (to want). <strong>Quiero</strong> means "I want" — fine with friends, but it can sound a bit direct to a stranger. <strong>Quisiera</strong> means "I would like" — the polite, café-perfect version.</p>
+  <table class="gt">
+    <tr><th>Direct</th><th>Polite ✨</th></tr>
+    <tr><td>Quiero un café. — I want a coffee.</td><td>Quisiera un café, por favor. — I'd like a coffee, please.</td></tr>
+    <tr><td>Quiero la cuenta. — I want the bill.</td><td>Quisiera la cuenta, por favor. — I'd like the bill, please.</td></tr>
+    <tr><td>Quiero una mesa. — I want a table.</td><td>Quisiera una mesa para dos. — I'd like a table for two.</td></tr>
+  </table>
+  <p><strong>Easy formula:</strong> <em>Quisiera</em> + <em>un / una</em> + thing + <em>por favor</em>. Use <strong>un</strong> for "el" words (<em>un café, un té</em>) and <strong>una</strong> for "la" words (<em>una mesa</em>).</p>
+  <p>Bonus: just naming the thing + <em>por favor</em> also works: <em>La cuenta, por favor.</em> Short and perfectly polite.</p>
+</div>
+
+<h2>Culture Corner</h2>
+<div class="box culture">
+  <p>☕ In Spain and Mexico, a <strong>café con leche</strong> is coffee with lots of hot milk — a very popular breakfast drink. A <strong>café americano</strong> is closest to Canadian drip coffee.</p>
+  <p>🧾 In many sit-down cafés, the waiter won't bring the bill until you ask — rushing you would be rude! Catch their eye and say <strong>"La cuenta, por favor."</strong></p>
+  <p>🙋 To get a waiter's attention politely, say <strong>"¡Disculpe!"</strong> (excuse me). In Mexico you'll also hear people call the waiter <em>joven</em> (young man) or <em>mesero</em> — another word for waiter.</p>
+</div>
+
+<h2>Part 3: Match the Meaning</h2>
+<div class="box">
+  <p>Choose the English meaning for each Spanish word or phrase.</p>
+  <div id="vmatch"></div>
+  <button type="button" class="main" id="checkMatch">Check my matching</button>
+  <div class="fb" id="matchFb"></div>
+</div>
+
+<h2>Part 4: Listen and Choose</h2>
+<p>Tap 🔊 to hear a clip (as many times as you like), then pick what it means. Only your <strong>first pick</strong> counts toward your score.</p>
+<div id="listen"></div>
+
+<h2>Part 5: Fill in the Blank</h2>
+<p>Type the missing Spanish word (no need for el / la). Accents and capitals are optional, so <em>cafe</em> is fine. Press Enter or tap Check.</p>
+<div id="fill"></div>
+
+<div class="box" id="final"></div>
+<div id="scoreBox">
+  <span id="scoreText"></span>
+  <button type="button" id="finishBtn">I'm done! Show my final score</button>
+</div>
+</div>
+
+<script src="../../assets/player.js"></script>
+<script>
+var WORDS = [
+ {
+  "es": "el café",
+  "hint": "el kah-FEH",
+  "en": "coffee",
+  "audio": "01-cafe-coffee.mp3",
+  "ex_es": "Un café con leche, por favor.",
+  "ex_en": "A coffee with milk, please.",
+  "ex_audio": "01-cafe-coffee-ex.mp3"
+ },
+ {
+  "es": "el té",
+  "hint": "el TEH",
+  "en": "tea",
+  "audio": "02-te-tea.mp3",
+  "ex_es": "Mi madre toma té.",
+  "ex_en": "My mother drinks tea.",
+  "ex_audio": "02-te-tea-ex.mp3"
+ },
+ {
+  "es": "el menú",
+  "hint": "el meh-NOO",
+  "en": "menu",
+  "audio": "03-menu-menu.mp3",
+  "ex_es": "¿Tiene el menú en inglés?",
+  "ex_en": "Do you have the menu in English?",
+  "ex_audio": "03-menu-menu-ex.mp3"
+ },
+ {
+  "es": "la mesa",
+  "hint": "lah MEH-sah",
+  "en": "table",
+  "audio": "04-mesa-table.mp3",
+  "ex_es": "Una mesa para dos, por favor.",
+  "ex_en": "A table for two, please.",
+  "ex_audio": "04-mesa-table-ex.mp3"
+ },
+ {
+  "es": "el camarero",
+  "hint": "el kah-mah-REH-roh (tap the r)",
+  "en": "waiter",
+  "audio": "05-camarero-waiter.mp3",
+  "ex_es": "El camarero es muy simpático.",
+  "ex_en": "The waiter is very nice.",
+  "ex_audio": "05-camarero-waiter-ex.mp3"
+ },
+ {
+  "es": "quiero",
+  "hint": "kee-EH-roh",
+  "en": "I want",
+  "audio": "06-quiero-i-want.mp3",
+  "ex_es": "Quiero un té, por favor.",
+  "ex_en": "I want a tea, please.",
+  "ex_audio": "06-quiero-i-want-ex.mp3"
+ },
+ {
+  "es": "quisiera",
+  "hint": "kee-see-EH-rah (polite)",
+  "en": "I would like",
+  "audio": "07-quisiera-i-would-like.mp3",
+  "ex_es": "Quisiera un café, por favor.",
+  "ex_en": "I would like a coffee, please.",
+  "ex_audio": "07-quisiera-i-would-like-ex.mp3"
+ },
+ {
+  "es": "¿cuánto cuesta?",
+  "hint": "KWAHN-toh KWEHS-tah",
+  "en": "how much is it?",
+  "audio": "08-cuanto-cuesta-how-much-is-it.mp3",
+  "ex_es": "¿Cuánto cuesta el té?",
+  "ex_en": "How much is the tea?",
+  "ex_audio": "08-cuanto-cuesta-how-much-is-it-ex.mp3"
+ },
+ {
+  "es": "para llevar",
+  "hint": "PAH-rah yeh-VAR (ll sounds like y)",
+  "en": "to go (takeaway)",
+  "audio": "09-para-llevar-to-go.mp3",
+  "ex_es": "Un café para llevar, por favor.",
+  "ex_en": "A coffee to go, please.",
+  "ex_audio": "09-para-llevar-to-go-ex.mp3"
+ },
+ {
+  "es": "la cuenta",
+  "hint": "lah KWEHN-tah",
+  "en": "the bill, the check",
+  "audio": "10-cuenta-the-bill.mp3",
+  "ex_es": "La cuenta, por favor.",
+  "ex_en": "The bill, please.",
+  "ex_audio": "10-cuenta-the-bill-ex.mp3"
+ }
+];
+var DIALOGUE = [
+ {
+  "sp": "Camarero",
+  "es": "¡Buenos días! Aquí tiene el menú.",
+  "en": "Good morning! Here's the menu.",
+  "audio": "dialogue-01.mp3"
+ },
+ {
+  "sp": "Rebecca",
+  "es": "Gracias. Quisiera un café con leche, por favor.",
+  "en": "Thank you. I would like a coffee with milk, please.",
+  "audio": "dialogue-02.mp3"
+ },
+ {
+  "sp": "Camarero",
+  "es": "Muy bien. ¿Para aquí o para llevar?",
+  "en": "Very good. For here or to go?",
+  "audio": "dialogue-03.mp3"
+ },
+ {
+  "sp": "Rebecca",
+  "es": "Para llevar. ¿Cuánto cuesta?",
+  "en": "To go. How much is it?",
+  "audio": "dialogue-04.mp3"
+ },
+ {
+  "sp": "Camarero",
+  "es": "Cuesta cinco dólares.",
+  "en": "It costs five dollars.",
+  "audio": "dialogue-05.mp3"
+ },
+ {
+  "sp": "Rebecca",
+  "es": "Aquí tiene. ¡Gracias, adiós!",
+  "en": "Here you are. Thank you, goodbye!",
+  "audio": "dialogue-06.mp3"
+ }
+];
+
+var PRAISE=["¡Muy bien!","¡Excelente, Rebecca!","¡Perfecto!","Yes! Say it out loud once more.","¡Fantástico!","Correct, nice work!"];
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffled(arr,seed){var a=arr.slice(),s=seed;for(var i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function play(f){ if(window.RebeccaSpanishAudio) RebeccaSpanishAudio.play(f); }
+
+function buildCards(){
+  var box=document.getElementById("cards");
+  WORDS.forEach(function(w,i){
+    var d=document.createElement("div"); d.className="box";
+    d.setAttribute("data-audio", w.audio); d.setAttribute("data-audio-label", w.es);
+    d.innerHTML='<div class="card">'+
+      '<div class="word">'+(i+1)+'. '+w.es+'</div>'+
+      '<div>Say it: <span class="say">'+w.hint+'</span></div>'+
+      '<div><strong>'+w.en+'</strong></div></div>'+
+      '<div class="ex"><strong>Example:</strong> '+w.ex_es+
+      ' <button type="button" class="speak ex-hear" data-file="'+w.ex_audio+'">🔊 Hear example</button><br>'+
+      '<em>'+w.ex_en+'</em></div>'+
+      '<div class="practice"></div>';
+    box.appendChild(d);
+  });
+}
+function buildDialogue(){
+  var box=document.getElementById("dialogue");
+  DIALOGUE.forEach(function(l,i){
+    var d=document.createElement("div"); d.className="box dl"+(l.sp==="Rebecca"?" r":"");
+    d.setAttribute("data-audio", l.audio); d.setAttribute("data-audio-label", l.sp+": "+l.es);
+    d.innerHTML='<div><span class="who">'+l.sp+':</span> <span style="font-size:1.15em">'+l.es+'</span></div><div><em>'+l.en+'</em></div><div class="practice"></div>';
+    box.appendChild(d);
+  });
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-file]"):null;
+  if(!b) return; e.preventDefault(); play(b.getAttribute("data-file"));
+});
+
+var matchScore=0, matchChecked=false;
+function buildMatch(){
+  var m=document.getElementById("vmatch");
+  var order=shuffled(WORDS.map(function(w,i){return i;}),311);
+  WORDS.forEach(function(w,i){
+    var row=document.createElement("div"); row.className="vrow"; row.id="vm"+i;
+    var sel='<select id="vsel'+i+'" aria-label="Meaning of '+w.es+'"><option value="">- choose English -</option>';
+    order.forEach(function(k){ sel+='<option value="'+k+'">'+WORDS[k].en+'</option>'; });
+    sel+='</select>';
+    row.innerHTML='<span class="mark" id="vmk'+i+'"></span><span class="w">'+w.es+'</span>'+sel;
+    m.appendChild(row);
+  });
+}
+function checkMatch(){
+  var score=0, blank=0;
+  WORDS.forEach(function(w,i){
+    var v=document.getElementById("vsel"+i).value, ok=(v===String(i));
+    if(!v) blank++; if(ok) score++;
+    document.getElementById("vm"+i).className="vrow "+(ok?"right":"wrong");
+    document.getElementById("vmk"+i).textContent=ok?"✅":"❌";
+  });
+  matchScore=score; matchChecked=true;
+  var fb=document.getElementById("matchFb");
+  if(score===WORDS.length){ fb.className="fb good"; fb.textContent="🌟 "+score+" / "+WORDS.length+". ¡Perfecto, Rebecca!"; }
+  else { fb.className="fb bad"; fb.textContent=score+" / "+WORDS.length+" correct"+(blank?" ("+blank+" blank)":"")+". Fix the ❌ ones and check again."; }
+  updateScore();
+}
+
+var LISTEN = [
+ {f:"01-cafe-coffee.mp3", o:["Tea","Coffee","Menu","Table"], a:1, e:"El café: coffee. Stress on the last syllable."},
+ {f:"10-cuenta-the-bill.mp3", o:["The table","The waiter","The bill","The menu"], a:2, e:"La cuenta: the bill."},
+ {f:"07-quisiera-i-would-like.mp3", o:["I would like","I'm hungry","I want","How much is it?"], a:0, e:"Quisiera: I would like (the polite one)."},
+ {f:"08-cuanto-cuesta-how-much-is-it.mp3", o:["To go","How much is it?","Thank you","Here you are"], a:1, e:"¿Cuánto cuesta?: how much is it?"},
+ {f:"04-mesa-table-ex.mp3", o:["The bill, please.","A coffee to go, please.","A table for two, please.","I want a tea, please."], a:2, e:"Una mesa para dos, por favor: a table for two, please."},
+ {f:"09-para-llevar-to-go-ex.mp3", o:["A coffee to go, please.","A coffee with milk, please.","My mother drinks tea.","The waiter is very nice."], a:0, e:"Un café para llevar, por favor: a coffee to go, please."}
+];
+var lsState=LISTEN.map(function(){return{answered:false,firstRight:false,done:false};});
+function buildListen(){
+  var box=document.getElementById("listen");
+  LISTEN.forEach(function(item,i){
+    var d=document.createElement("div"); d.className="box q"; d.id="ls"+i;
+    var html='<div class="row"><strong>'+(i+1)+'.</strong> <button type="button" class="speak" data-file="'+item.f+'">🔊 Play clip '+(i+1)+'</button></div>';
+    item.o.forEach(function(opt,j){ html+='<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'">'+String.fromCharCode(65+j)+". "+opt+"</button>"; });
+    html+='<div class="fb" id="lsfb'+i+'"></div>';
+    d.innerHTML=html; box.appendChild(d);
+  });
+  box.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".opt"):null; if(!b)return;
+    var i=+b.getAttribute("data-i"), j=+b.getAttribute("data-j"), st=lsState[i], item=LISTEN[i];
+    if(st.done)return;
+    var right=(j===item.a);
+    if(!st.answered){ st.answered=true; st.firstRight=right; }
+    var fb=document.getElementById("lsfb"+i), card=document.getElementById("ls"+i);
+    if(right){ st.done=true; b.classList.add("sel-right"); card.className="box q right"; fb.className="fb good"; fb.innerHTML="✅ "+pick(PRAISE)+' <span class="explain">'+item.e+"</span>"; }
+    else { b.classList.add("sel-wrong"); card.className="box q wrong"; fb.className="fb bad"; fb.textContent="❌ Not quite. Play the clip again and listen for the first word."; }
+    updateScore();
+  });
+}
+
+var FILL = [
+ {s:"Un ___ con leche, por favor.", en:"A coffee with milk, please.", a:"café"},
+ {s:"Mi madre toma ___.", en:"My mother drinks tea.", a:"té"},
+ {s:"¿Tiene el ___ en inglés?", en:"Do you have the menu in English?", a:"menú"},
+ {s:"Una ___ para dos, por favor.", en:"A table for two, please.", a:"mesa"},
+ {s:"El ___ es muy simpático.", en:"The waiter is very nice.", a:"camarero"},
+ {s:"___ un café, por favor. (polite)", en:"I would like a coffee, please.", a:"quisiera"},
+ {s:"Un café para ___, por favor.", en:"A coffee to go, please.", a:"llevar"},
+ {s:"La ___, por favor.", en:"The bill, please.", a:"cuenta"}
+];
+var fillState=FILL.map(function(){return{correct:false,tries:0};});
+function norm(s){
+  s=String(s||"").toLowerCase().trim();
+  if(s.normalize) s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  return s.replace(/[¡!¿?.,;:'"\s]+/g,"");
+}
+function buildFill(){
+  var box=document.getElementById("fill");
+  FILL.forEach(function(it,i){
+    var d=document.createElement("div"); d.className="box q"; d.id="f"+i;
+    d.innerHTML='<div><strong>'+(i+1)+'.</strong> <span style="font-size:1.15em">'+it.s+'</span><br><em class="note">'+it.en+'</em></div>'+
+      '<div class="row"><input type="text" id="fi'+i+'" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Missing word '+(i+1)+'">'+
+      '<button type="button" class="check" data-i="'+i+'">Check</button></div><div class="fb" id="ffb'+i+'"></div>';
+    box.appendChild(d);
+  });
+  box.addEventListener("click",function(e){
+    var b=e.target; if(b.tagName!=="BUTTON"||!b.classList.contains("check"))return;
+    fillCheck(+b.getAttribute("data-i"));
+  });
+  box.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT")fillCheck(+e.target.id.slice(2));});
+}
+function fillCheck(i){
+  var val=document.getElementById("fi"+i).value, fb=document.getElementById("ffb"+i), st=fillState[i];
+  if(!val.trim()){fb.className="fb bad";fb.textContent="Type the missing word first.";return;}
+  st.tries++;
+  var ok = norm(val)===norm(FILL[i].a);
+  if(ok){
+    st.correct=true; document.getElementById("f"+i).className="box q right";
+    fb.className="fb good"; fb.textContent="✅ "+pick(PRAISE)+(st.tries===1?" (first try!)":"")+" "+FILL[i].s.replace("___",FILL[i].a);
+  } else {
+    st.correct=false; document.getElementById("f"+i).className="box q wrong";
+    fb.className="fb bad"; fb.textContent="❌ Not quite. Look back at Part 1 and try again.";
+  }
+  updateScore();
+}
+
+function scores(){
+  var l=0; lsState.forEach(function(s){if(s.firstRight)l++;});
+  var f=0; fillState.forEach(function(s){if(s.correct)f++;});
+  return {match:matchScore, listen:l, fill:f};
+}
+function updateScore(){
+  var s=scores();
+  document.getElementById("scoreText").textContent="Match: "+(matchChecked?s.match:"-")+"/"+WORDS.length+" · Listening: "+s.listen+"/"+LISTEN.length+" · Fill-in: "+s.fill+"/"+FILL.length;
+}
+function finish(){
+  if(!matchChecked) checkMatch();
+  var s=scores(), total=WORDS.length+LISTEN.length+FILL.length, got=s.match+s.listen+s.fill, pct=Math.round(100*got/total);
+  var msg = pct===100 ? "🏆 ¡Perfecto, Rebecca! Now order out loud: Quisiera un café, por favor… ¿Cuánto cuesta? … La cuenta, por favor. Then try the Part 2 conversation as Rebecca." :
+            pct>=80 ? "🌟 ¡Muy bien! Say quisiera un té, ¿cuánto cuesta?, la cuenta, por favor three times each, smooth and confident." :
+            pct>=60 ? "💪 Good effort. Review the cards and retry the ❌ ones." :
+                      "🌱 Great start. Play all words, repeat each one out loud, then try again.";
+  var f=document.getElementById("final"); f.style.display="block";
+  f.innerHTML="<h2 style='border:none;margin-top:0'>Final Score: "+got+" / "+total+" ("+pct+"%)</h2>"+
+    "<p>Matching: "+s.match+"/"+WORDS.length+" · Listening (first try): "+s.listen+"/"+LISTEN.length+" · Fill-in: "+s.fill+"/"+FILL.length+"</p><p>"+msg+"</p>"+
+    "<p style='font-size:.85em;color:#c2410c'>Finished on "+new Date().toLocaleString("en-CA",{timeZone:"America/Vancouver"})+" PT</p>";
+  f.scrollIntoView({behavior:"smooth"});
+}
+buildCards(); buildDialogue(); buildMatch(); buildListen(); buildFill(); updateScore();
+RebeccaSpanishAudio.wireLesson({ playAllBtn: "#playAll", stopBtn: "#stopAudio" });
+document.getElementById("checkMatch").addEventListener("click",checkMatch);
+document.getElementById("finishBtn").addEventListener("click",finish);
+</script>
+<script src="../../assets/autosave.js"></script>
+</body>
+</html>
