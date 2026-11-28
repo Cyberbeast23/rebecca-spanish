@@ -48,3 +48,15 @@ quisiera — I would like
 ¿cuánto cuesta? — how much is it?
 para llevar — to go (takeaway)
 la cuenta — the bill, the check
+el lunes — Monday
+el martes — Tuesday
+el miércoles — Wednesday
+el jueves — Thursday
+el viernes — Friday
+el sábado — Saturday
+el domingo — Sunday
+hoy — today
+mañana — tomorrow
+¿qué hora es? — what time is it?
+es la una — it's one o'clock
+son las dos — it's two o'clock

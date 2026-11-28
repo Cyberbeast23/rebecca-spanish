@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Spanish Week 6 (Nov. 28): Time and Days</title>
+<style>
+  body{font-family:"Segoe UI",Verdana,Arial,sans-serif;font-size:20px;line-height:1.6;margin:0;background:linear-gradient(160deg,#fff8ef,#fdeee6 55%,#eef6f1);color:#2b2522}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 18px 80px}
+  a.home{font-size:.9em;color:#c2410c}
+  h1{color:#c2410c;font-size:2em;margin:10px 0}
+  h2{color:#ea580c;margin-top:36px;border-bottom:3px solid #fdba74;padding-bottom:4px}
+  .box{background:#fff;border-radius:16px;padding:18px 22px;margin:16px 0;box-shadow:0 3px 10px rgba(0,0,0,.07)}
+  .tipbox{background:#fff7d6;border-left:8px solid #f59e0b}
+  .culture{background:#ecfdf5;border-left:8px solid #15803d}
+  .word{font-size:2em;font-weight:bold;color:#c2410c;line-height:1.2}
+  .say{font-family:Consolas,"Courier New",monospace;background:#ffedd5;padding:2px 8px;border-radius:8px;font-size:.95em}
+  .card{border-left:8px solid #ea580c;padding-left:14px}
+  .ex{margin-top:8px;background:#fff7ed;border-radius:10px;padding:8px 12px;font-size:.95em}
+  .dl{border-left:8px solid #0d9488}
+  .dl.r{border-left-color:#c2410c}
+  .who{font-weight:bold;color:#0d9488}
+  .dl.r .who{color:#c2410c}
+  .q{border-left:8px solid #cbd5e1}
+  .q.right{border-left-color:#16a34a;background:#f0fdf4}
+  .q.wrong{border-left-color:#dc2626;background:#fef2f2}
+  .opt{display:block;width:100%;text-align:left;font-size:.95em;background:#fafafa;border:2px solid #e5e7eb;border-radius:10px;padding:8px 14px;margin:8px 0;cursor:pointer;font-family:inherit}
+  .opt:hover{border-color:#fdba74;background:#fff}
+  .opt.sel-right{background:#bbf7d0;border-color:#16a34a}
+  .opt.sel-wrong{background:#fecaca;border-color:#dc2626}
+  .fb{margin-top:6px;font-weight:bold}
+  .fb.good{color:#15803d} .fb.bad{color:#b91c1c}
+  .explain{font-weight:normal;color:#c2410c}
+  .vrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px dashed #eee}
+  .vrow .w{font-weight:bold;min-width:170px;font-size:1.2em}
+  .vrow.right{background:#f0fdf4} .vrow.wrong{background:#fef2f2}
+  select{font-size:.95em;padding:6px 8px;border-radius:8px;border:2px solid #fdba74;max-width:100%;font-family:inherit}
+  .mark{font-size:1.2em;min-width:30px}
+  button.main{font-size:1em;padding:10px 20px;border:none;border-radius:10px;cursor:pointer;font-weight:bold;background:#ea580c;color:#fff;margin-top:10px}
+  button.main:hover{background:#c2410c}
+  input[type=text]{font-size:1.05em;padding:8px 12px;border:2px solid #fdba74;border-radius:10px;width:min(100%,260px);font-family:inherit}
+  button.check{font-size:.95em;padding:8px 16px;border:none;border-radius:10px;cursor:pointer;font-weight:bold;background:#ea580c;color:#fff}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  #scoreBox{position:sticky;bottom:0;background:#c2410c;color:#fff;border-radius:16px 16px 0 0;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:30px}
+  #scoreBox button{font-size:.95em;padding:8px 16px;border:none;border-radius:10px;cursor:pointer;font-weight:bold;background:#fde047;color:#3f2a14}
+  #final{display:none;text-align:center;border:4px solid #16a34a;font-size:1.1em}
+  .note{font-size:.85em;color:#c2410c}
+  table.gt{border-collapse:collapse;width:100%;margin:8px 0}
+  table.gt td,table.gt th{border:1px solid #fed7aa;padding:6px 10px;text-align:left}
+  table.gt th{background:#ffedd5}
+
+  .audio-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0 4px}
+  button.speak,button.record,button.play-mine,button.play-model,button.audio-ctrl{
+    font-size:1.05em;padding:14px 18px;min-height:52px;min-width:52px;
+    border:none;border-radius:14px;cursor:pointer;font-weight:bold;font-family:inherit;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  button.speak,button.play-model,button.audio-ctrl.hear{background:#ea580c;color:#fff}
+  button.speak:hover,button.play-model:hover,button.audio-ctrl.hear:hover{background:#c2410c}
+  button.record{background:#dc2626;color:#fff}
+  button.record:hover{background:#b91c1c}
+  button.record.recording{background:#fde047;color:#3f2a14;animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  button.play-mine{background:#0d9488;color:#fff}
+  button.play-mine:hover{background:#0f766e}
+  button.play-mine:disabled{opacity:.45;cursor:not-allowed}
+  button.audio-ctrl.stop{background:#57534e;color:#fff}
+  .practice{margin-top:14px;padding-top:12px;border-top:2px dashed #fdba74}
+  .practice-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .rec-status{margin-top:8px;font-weight:bold;color:#ea580c;font-size:.95em}
+  .rec-status.rec-on{color:#b91c1c}
+  .mic-msg{margin-top:8px;background:#fff7ed;border-left:6px solid #ea580c;border-radius:10px;padding:10px 14px;font-size:.95em;color:#c2410c}
+  button.ex-hear{font-size:.85em;padding:8px 12px;min-height:44px;min-width:44px;margin-left:6px;vertical-align:middle}
+  @media (max-width:520px){body{font-size:18px}h1{font-size:1.6em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../../index.html">&larr; Back to all lessons</a>
+<h1>📅 Spanish Week 6: Time and Days (los días y la hora)</h1>
+<p>¡Hola otra vez, Rebecca! You can greet people, count to ten, talk about your family, name foods, and order politely at a café. This week is all about <strong>los días y la hora</strong> — the days of the week and telling the time. You'll learn the seven days, <em>hoy</em> (today) and <em>mañana</em> (tomorrow), how to ask <em>¿qué hora es?</em>, and how to answer with <em>es la una</em> and <em>son las dos</em>. In Part 2, your friend Luis makes a plan with you for coffee. The audio is Latin American Spanish, spoken a little slowly.</p>
+
+<div class="box tipbox">
+  <strong>Sounds to listen for this week:</strong>
+  <ul>
+    <li><strong>j sounds like a strong "h":</strong> <em>jueves</em> = <span class="say">HWEH-vehs</span>.</li>
+    <li><strong>h is always silent:</strong> <em>hoy</em> = <span class="say">OY</span>, <em>hora</em> = <span class="say">OH-rah</span>.</li>
+    <li><strong>ñ sounds like "ny" in canyon:</strong> <em>mañana</em> = <span class="say">mah-NYAH-nah</span>.</li>
+    <li><strong>Accent marks show the stress:</strong> <em>miércoles</em> = <span class="say">mee-EHR-koh-lehs</span>, <em>sábado</em> = <span class="say">SAH-bah-doh</span>.</li>
+    <li><strong>v sounds almost like a soft "b":</strong> <em>viernes</em> = <span class="say">bee-EHR-nehs</span>, <em>jueves</em>.</li>
+  </ul>
+</div>
+
+<h2>Part 1: Learn This Week's Words</h2>
+<div class="box tipbox"><strong>Listen &amp; practise:</strong> Tap <em>Hear model</em> to hear the word. Then tap <em>Record</em>, say it, and compare with <em>Play my try</em> and <em>Play model</em>. <em>Hear example</em> plays the whole example sentence. Your recordings stay on your device and are never uploaded.</div>
+<div class="audio-bar">
+  <button type="button" class="audio-ctrl hear" id="playAll">🔊 Play all words</button>
+  <button type="button" class="audio-ctrl stop" id="stopAudio">⏹️ Stop</button>
+  <span class="note">Plays every word with the English first.</span>
+</div>
+<div id="cards"></div>
+
+<h2>Part 2: A Short Conversation</h2>
+<p>Luis wants to meet Rebecca for coffee. They pick a day and a time. Tap each line to hear it, then record yourself saying Rebecca's lines.</p>
+<div id="dialogue"></div>
+
+<h2>Grammar Tip: Days use "el", and "es la una" vs. "son las…"</h2>
+<div class="box tipbox">
+  <p><strong>1. Days are lowercase and take "el".</strong> In Spanish, <em>lunes, martes…</em> are written with a small letter. Put <strong>el</strong> in front to say "on": <em>el lunes</em> = "on Monday" (no extra word for "on"!). Use <strong>los</strong> for "every": <em>los lunes</em> = "on Mondays".</p>
+  <table class="gt">
+    <tr><th>Spanish</th><th>English</th></tr>
+    <tr><td>Hoy es sábado.</td><td>Today is Saturday. (no "el" after <em>es</em>)</td></tr>
+    <tr><td>El viernes tomo café.</td><td>On Friday I have coffee.</td></tr>
+    <tr><td>Los domingos como con mi familia.</td><td>On Sundays I eat with my family.</td></tr>
+  </table>
+  <p><strong>2. Telling time:</strong> one o'clock is singular — <strong>Es la una.</strong> Every other hour is plural — <strong>Son las</strong> + number: <em>son las dos, son las tres, son las diez</em>. You already know the numbers from Week 2!</p>
+  <table class="gt">
+    <tr><th>It's… (es / son)</th><th>At… (a la / a las)</th></tr>
+    <tr><td>Es la una. — It's one o'clock.</td><td>a la una — at one o'clock</td></tr>
+    <tr><td>Son las dos. — It's two o'clock.</td><td>a las dos — at two o'clock</td></tr>
+    <tr><td>Son las cinco. — It's five o'clock.</td><td>a las cinco — at five o'clock</td></tr>
+  </table>
+  <p>To ask "at what time?", say <strong>¿A qué hora?</strong> — just like Luis does in Part 2.</p>
+</div>
+
+<h2>Culture Corner</h2>
+<div class="box culture">
+  <p>📅 Spanish calendars start the week on <strong>lunes</strong> (Monday), not Sunday.</p>
+  <p>🪐 Most day names come from the sky: <em>lunes</em> from <em>luna</em> (moon), <em>martes</em> from Mars, <em>miércoles</em> from Mercury, <em>jueves</em> from Jupiter, and <em>viernes</em> from Venus. <em>Sábado</em> comes from "Sabbath" and <em>domingo</em> means "the Lord's day".</p>
+  <p>🌅 <strong>Mañana</strong> means "tomorrow", but <strong>la mañana</strong> means "the morning". So <em>mañana por la mañana</em> = tomorrow morning! Timetables and train schedules often use the 24-hour clock, so 2 p.m. may show as 14:00.</p>
+</div>
+
+<h2>Part 3: Match the Meaning</h2>
+<div class="box">
+  <p>Choose the English meaning for each Spanish word or phrase.</p>
+  <div id="vmatch"></div>
+  <button type="button" class="main" id="checkMatch">Check my matching</button>
+  <div class="fb" id="matchFb"></div>
+</div>
+
+<h2>Part 4: Listen and Choose</h2>
+<p>Tap 🔊 to hear a clip (as many times as you like), then pick what it means. Only your <strong>first pick</strong> counts toward your score.</p>
+<div id="listen"></div>
+
+<h2>Part 5: Fill in the Blank</h2>
+<p>Type the missing Spanish word. Accents and capitals are optional, so <em>miercoles</em> is fine. Press Enter or tap Check.</p>
+<div id="fill"></div>
+
+<div class="box" id="final"></div>
+<div id="scoreBox">
+  <span id="scoreText"></span>
+  <button type="button" id="finishBtn">I'm done! Show my final score</button>
+</div>
+</div>
+
+<script src="../../assets/player.js"></script>
+<script>
+var WORDS = [
+ {
+  "es": "el lunes",
+  "hint": "el LOO-nehs",
+  "en": "Monday",
+  "audio": "01-lunes-monday.mp3",
+  "ex_es": "El lunes tengo clase.",
+  "ex_en": "On Monday I have class.",
+  "ex_audio": "01-lunes-monday-ex.mp3"
+ },
+ {
+  "es": "el martes",
+  "hint": "el MAR-tehs (tap the r)",
+  "en": "Tuesday",
+  "audio": "02-martes-tuesday.mp3",
+  "ex_es": "Mi hermana viene el martes.",
+  "ex_en": "My sister is coming on Tuesday.",
+  "ex_audio": "02-martes-tuesday-ex.mp3"
+ },
+ {
+  "es": "el miércoles",
+  "hint": "el mee-EHR-koh-lehs",
+  "en": "Wednesday",
+  "audio": "03-miercoles-wednesday.mp3",
+  "ex_es": "El miércoles como pescado.",
+  "ex_en": "On Wednesday I eat fish.",
+  "ex_audio": "03-miercoles-wednesday-ex.mp3"
+ },
+ {
+  "es": "el jueves",
+  "hint": "el HWEH-vehs (j sounds like h)",
+  "en": "Thursday",
+  "audio": "04-jueves-thursday.mp3",
+  "ex_es": "El jueves tomo café con Luis.",
+  "ex_en": "On Thursday I have coffee with Luis.",
+  "ex_audio": "04-jueves-thursday-ex.mp3"
+ },
+ {
+  "es": "el viernes",
+  "hint": "el bee-EHR-nehs",
+  "en": "Friday",
+  "audio": "05-viernes-friday.mp3",
+  "ex_es": "¡Me gusta el viernes!",
+  "ex_en": "I like Friday!",
+  "ex_audio": "05-viernes-friday-ex.mp3"
+ },
+ {
+  "es": "el sábado",
+  "hint": "el SAH-bah-doh",
+  "en": "Saturday",
+  "audio": "06-sabado-saturday.mp3",
+  "ex_es": "El sábado veo a mi familia.",
+  "ex_en": "On Saturday I see my family.",
+  "ex_audio": "06-sabado-saturday-ex.mp3"
+ },
+ {
+  "es": "el domingo",
+  "hint": "el doh-MEEN-goh",
+  "en": "Sunday",
+  "audio": "07-domingo-sunday.mp3",
+  "ex_es": "Los domingos como con mis abuelos.",
+  "ex_en": "On Sundays I eat with my grandparents.",
+  "ex_audio": "07-domingo-sunday-ex.mp3"
+ },
+ {
+  "es": "hoy",
+  "hint": "OY (the h is silent)",
+  "en": "today",
+  "audio": "08-hoy-today.mp3",
+  "ex_es": "Hoy es sábado.",
+  "ex_en": "Today is Saturday.",
+  "ex_audio": "08-hoy-today-ex.mp3"
+ },
+ {
+  "es": "mañana",
+  "hint": "mah-NYAH-nah (ñ = ny)",
+  "en": "tomorrow",
+  "audio": "09-manana-tomorrow.mp3",
+  "ex_es": "¡Hasta mañana!",
+  "ex_en": "See you tomorrow!",
+  "ex_audio": "09-manana-tomorrow-ex.mp3"
+ },
+ {
+  "es": "¿qué hora es?",
+  "hint": "KEH OH-rah ehs",
+  "en": "what time is it?",
+  "audio": "10-que-hora-es-what-time-is-it.mp3",
+  "ex_es": "Perdón, ¿qué hora es?",
+  "ex_en": "Excuse me, what time is it?",
+  "ex_audio": "10-que-hora-es-what-time-is-it-ex.mp3"
+ },
+ {
+  "es": "es la una",
+  "hint": "ehs lah OO-nah",
+  "en": "it's one o'clock",
+  "audio": "11-es-la-una-its-one-oclock.mp3",
+  "ex_es": "Es la una. ¡Tengo hambre!",
+  "ex_en": "It's one o'clock. I'm hungry!",
+  "ex_audio": "11-es-la-una-its-one-oclock-ex.mp3"
+ },
+ {
+  "es": "son las dos",
+  "hint": "sohn lahs DOHS",
+  "en": "it's two o'clock",
+  "audio": "12-son-las-dos-its-two-oclock.mp3",
+  "ex_es": "Son las dos de la tarde.",
+  "ex_en": "It's two in the afternoon.",
+  "ex_audio": "12-son-las-dos-its-two-oclock-ex.mp3"
+ }
+];
+var DIALOGUE = [
+ {
+  "sp": "Luis",
+  "es": "¡Hola, Rebecca! ¿Tomamos un café el viernes?",
+  "en": "Hi, Rebecca! Shall we have a coffee on Friday?",
+  "audio": "dialogue-01.mp3"
+ },
+ {
+  "sp": "Rebecca",
+  "es": "El viernes no, Luis. ¿El sábado?",
+  "en": "Not Friday, Luis. How about Saturday?",
+  "audio": "dialogue-02.mp3"
+ },
+ {
+  "sp": "Luis",
+  "es": "Sí, el sábado. ¿A qué hora?",
+  "en": "Yes, Saturday. At what time?",
+  "audio": "dialogue-03.mp3"
+ },
+ {
+  "sp": "Rebecca",
+  "es": "¿A las dos?",
+  "en": "At two o'clock?",
+  "audio": "dialogue-04.mp3"
+ },
+ {
+  "sp": "Luis",
+  "es": "¡Perfecto! Oye, ¿qué hora es ahora?",
+  "en": "Perfect! Hey, what time is it now?",
+  "audio": "dialogue-05.mp3"
+ },
+ {
+  "sp": "Rebecca",
+  "es": "Es la una. ¡Hasta el sábado, Luis!",
+  "en": "It's one o'clock. See you Saturday, Luis!",
+  "audio": "dialogue-06.mp3"
+ }
+];
+
+var PRAISE=["¡Muy bien!","¡Excelente, Rebecca!","¡Perfecto!","Yes! Say it out loud once more.","¡Fantástico!","Correct, nice work!"];
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffled(arr,seed){var a=arr.slice(),s=seed;for(var i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function play(f){ if(window.RebeccaSpanishAudio) RebeccaSpanishAudio.play(f); }
+
+function buildCards(){
+  var box=document.getElementById("cards");
+  WORDS.forEach(function(w,i){
+    var d=document.createElement("div"); d.className="box";
+    d.setAttribute("data-audio", w.audio); d.setAttribute("data-audio-label", w.es);
+    d.innerHTML='<div class="card">'+
+      '<div class="word">'+(i+1)+'. '+w.es+'</div>'+
+      '<div>Say it: <span class="say">'+w.hint+'</span></div>'+
+      '<div><strong>'+w.en+'</strong></div></div>'+
+      '<div class="ex"><strong>Example:</strong> '+w.ex_es+
+      ' <button type="button" class="speak ex-hear" data-file="'+w.ex_audio+'">🔊 Hear example</button><br>'+
+      '<em>'+w.ex_en+'</em></div>'+
+      '<div class="practice"></div>';
+    box.appendChild(d);
+  });
+}
+function buildDialogue(){
+  var box=document.getElementById("dialogue");
+  DIALOGUE.forEach(function(l,i){
+    var d=document.createElement("div"); d.className="box dl"+(l.sp==="Rebecca"?" r":"");
+    d.setAttribute("data-audio", l.audio); d.setAttribute("data-audio-label", l.sp+": "+l.es);
+    d.innerHTML='<div><span class="who">'+l.sp+':</span> <span style="font-size:1.15em">'+l.es+'</span></div><div><em>'+l.en+'</em></div><div class="practice"></div>';
+    box.appendChild(d);
+  });
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-file]"):null;
+  if(!b) return; e.preventDefault(); play(b.getAttribute("data-file"));
+});
+
+var matchScore=0, matchChecked=false;
+function buildMatch(){
+  var m=document.getElementById("vmatch");
+  var order=shuffled(WORDS.map(function(w,i){return i;}),311);
+  WORDS.forEach(function(w,i){
+    var row=document.createElement("div"); row.className="vrow"; row.id="vm"+i;
+    var sel='<select id="vsel'+i+'" aria-label="Meaning of '+w.es+'"><option value="">- choose English -</option>';
+    order.forEach(function(k){ sel+='<option value="'+k+'">'+WORDS[k].en+'</option>'; });
+    sel+='</select>';
+    row.innerHTML='<span class="mark" id="vmk'+i+'"></span><span class="w">'+w.es+'</span>'+sel;
+    m.appendChild(row);
+  });
+}
+function checkMatch(){
+  var score=0, blank=0;
+  WORDS.forEach(function(w,i){
+    var v=document.getElementById("vsel"+i).value, ok=(v===String(i));
+    if(!v) blank++; if(ok) score++;
+    document.getElementById("vm"+i).className="vrow "+(ok?"right":"wrong");
+    document.getElementById("vmk"+i).textContent=ok?"✅":"❌";
+  });
+  matchScore=score; matchChecked=true;
+  var fb=document.getElementById("matchFb");
+  if(score===WORDS.length){ fb.className="fb good"; fb.textContent="🌟 "+score+" / "+WORDS.length+". ¡Perfecto, Rebecca!"; }
+  else { fb.className="fb bad"; fb.textContent=score+" / "+WORDS.length+" correct"+(blank?" ("+blank+" blank)":"")+". Fix the ❌ ones and check again."; }
+  updateScore();
+}
+
+var LISTEN = [
+ {f:"04-jueves-thursday.mp3", o:["Tuesday","Thursday","Saturday","Sunday"], a:1, e:"El jueves: Thursday. The j sounds like an h."},
+ {f:"08-hoy-today.mp3", o:["Tomorrow","Today","Monday","What time is it?"], a:1, e:"Hoy: today. The h is silent."},
+ {f:"09-manana-tomorrow.mp3", o:["Today","Wednesday","Tomorrow","It's one o'clock"], a:2, e:"Mañana: tomorrow."},
+ {f:"10-que-hora-es-what-time-is-it.mp3", o:["What time is it?","How much is it?","How are you?","At what time?"], a:0, e:"¿Qué hora es?: what time is it?"},
+ {f:"12-son-las-dos-its-two-oclock-ex.mp3", o:["It's one o'clock.","It's two in the afternoon.","Today is Saturday.","See you tomorrow!"], a:1, e:"Son las dos de la tarde: it's two in the afternoon."},
+ {f:"07-domingo-sunday-ex.mp3", o:["On Saturday I see my family.","On Monday I have class.","On Sundays I eat with my grandparents.","I like Friday!"], a:2, e:"Los domingos como con mis abuelos: on Sundays I eat with my grandparents."}
+];
+var lsState=LISTEN.map(function(){return{answered:false,firstRight:false,done:false};});
+function buildListen(){
+  var box=document.getElementById("listen");
+  LISTEN.forEach(function(item,i){
+    var d=document.createElement("div"); d.className="box q"; d.id="ls"+i;
+    var html='<div class="row"><strong>'+(i+1)+'.</strong> <button type="button" class="speak" data-file="'+item.f+'">🔊 Play clip '+(i+1)+'</button></div>';
+    item.o.forEach(function(opt,j){ html+='<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'">'+String.fromCharCode(65+j)+". "+opt+"</button>"; });
+    html+='<div class="fb" id="lsfb'+i+'"></div>';
+    d.innerHTML=html; box.appendChild(d);
+  });
+  box.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".opt"):null; if(!b)return;
+    var i=+b.getAttribute("data-i"), j=+b.getAttribute("data-j"), st=lsState[i], item=LISTEN[i];
+    if(st.done)return;
+    var right=(j===item.a);
+    if(!st.answered){ st.answered=true; st.firstRight=right; }
+    var fb=document.getElementById("lsfb"+i), card=document.getElementById("ls"+i);
+    if(right){ st.done=true; b.classList.add("sel-right"); card.className="box q right"; fb.className="fb good"; fb.innerHTML="✅ "+pick(PRAISE)+' <span class="explain">'+item.e+"</span>"; }
+    else { b.classList.add("sel-wrong"); card.className="box q wrong"; fb.className="fb bad"; fb.textContent="❌ Not quite. Play the clip again and listen for the first word."; }
+    updateScore();
+  });
+}
+
+var FILL = [
+ {s:"El ___ tengo clase.", en:"On Monday I have class.", a:"lunes"},
+ {s:"El ___ como pescado.", en:"On Wednesday I eat fish.", a:"miércoles"},
+ {s:"¡Me gusta el ___!", en:"I like Friday!", a:"viernes"},
+ {s:"___ es sábado.", en:"Today is Saturday.", a:"hoy"},
+ {s:"¡Hasta ___!", en:"See you tomorrow!", a:"mañana"},
+ {s:"Perdón, ¿qué ___ es?", en:"Excuse me, what time is it?", a:"hora"},
+ {s:"Es la ___. ¡Tengo hambre!", en:"It's one o'clock. I'm hungry!", a:"una"},
+ {s:"___ las dos de la tarde.", en:"It's two in the afternoon.", a:"son"}
+];
+var fillState=FILL.map(function(){return{correct:false,tries:0};});
+function norm(s){
+  s=String(s||"").toLowerCase().trim();
+  if(s.normalize) s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  return s.replace(/[¡!¿?.,;:'"\s]+/g,"");
+}
+function buildFill(){
+  var box=document.getElementById("fill");
+  FILL.forEach(function(it,i){
+    var d=document.createElement("div"); d.className="box q"; d.id="f"+i;
+    d.innerHTML='<div><strong>'+(i+1)+'.</strong> <span style="font-size:1.15em">'+it.s+'</span><br><em class="note">'+it.en+'</em></div>'+
+      '<div class="row"><input type="text" id="fi'+i+'" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Missing word '+(i+1)+'">'+
+      '<button type="button" class="check" data-i="'+i+'">Check</button></div><div class="fb" id="ffb'+i+'"></div>';
+    box.appendChild(d);
+  });
+  box.addEventListener("click",function(e){
+    var b=e.target; if(b.tagName!=="BUTTON"||!b.classList.contains("check"))return;
+    fillCheck(+b.getAttribute("data-i"));
+  });
+  box.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT")fillCheck(+e.target.id.slice(2));});
+}
+function fillCheck(i){
+  var val=document.getElementById("fi"+i).value, fb=document.getElementById("ffb"+i), st=fillState[i];
+  if(!val.trim()){fb.className="fb bad";fb.textContent="Type the missing word first.";return;}
+  st.tries++;
+  var ok = norm(val)===norm(FILL[i].a);
+  if(ok){
+    st.correct=true; document.getElementById("f"+i).className="box q right";
+    fb.className="fb good"; fb.textContent="✅ "+pick(PRAISE)+(st.tries===1?" (first try!)":"")+" "+FILL[i].s.replace("___",FILL[i].a);
+  } else {
+    st.correct=false; document.getElementById("f"+i).className="box q wrong";
+    fb.className="fb bad"; fb.textContent="❌ Not quite. Look back at Part 1 and try again.";
+  }
+  updateScore();
+}
+
+function scores(){
+  var l=0; lsState.forEach(function(s){if(s.firstRight)l++;});
+  var f=0; fillState.forEach(function(s){if(s.correct)f++;});
+  return {match:matchScore, listen:l, fill:f};
+}
+function updateScore(){
+  var s=scores();
+  document.getElementById("scoreText").textContent="Match: "+(matchChecked?s.match:"-")+"/"+WORDS.length+" · Listening: "+s.listen+"/"+LISTEN.length+" · Fill-in: "+s.fill+"/"+FILL.length;
+}
+function finish(){
+  if(!matchChecked) checkMatch();
+  var s=scores(), total=WORDS.length+LISTEN.length+FILL.length, got=s.match+s.listen+s.fill, pct=Math.round(100*got/total);
+  var msg = pct===100 ? "🏆 ¡Perfecto, Rebecca! Now say the seven days out loud, lunes to domingo, then ask ¿Qué hora es? and answer it. Then try the Part 2 conversation as Rebecca." :
+            pct>=80 ? "🌟 ¡Muy bien! Say hoy es sábado, ¿qué hora es?, son las dos three times each, smooth and confident." :
+            pct>=60 ? "💪 Good effort. Review the cards and retry the ❌ ones." :
+                      "🌱 Great start. Play all words, repeat each one out loud, then try again.";
+  var f=document.getElementById("final"); f.style.display="block";
+  f.innerHTML="<h2 style='border:none;margin-top:0'>Final Score: "+got+" / "+total+" ("+pct+"%)</h2>"+
+    "<p>Matching: "+s.match+"/"+WORDS.length+" · Listening (first try): "+s.listen+"/"+LISTEN.length+" · Fill-in: "+s.fill+"/"+FILL.length+"</p><p>"+msg+"</p>"+
+    "<p style='font-size:.85em;color:#c2410c'>Finished on "+new Date().toLocaleString("en-CA",{timeZone:"America/Vancouver"})+" PT</p>";
+  f.scrollIntoView({behavior:"smooth"});
+}
+buildCards(); buildDialogue(); buildMatch(); buildListen(); buildFill(); updateScore();
+RebeccaSpanishAudio.wireLesson({ playAllBtn: "#playAll", stopBtn: "#stopAudio" });
+document.getElementById("checkMatch").addEventListener("click",checkMatch);
+document.getElementById("finishBtn").addEventListener("click",finish);
+</script>
+<script src="../../assets/autosave.js"></script>
+</body>
+</html>
